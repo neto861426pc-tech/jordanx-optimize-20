@@ -36,12 +36,9 @@ h2:before{content:"";width:14px;height:5px;background:#a855f7;border-radius:5px}
 .sensi div{background:#17171f;border:1px solid #222;border-radius:14px;padding:12px}.sensi b{color:#c084fc;font-size:26px}.sensi p{color:#666;font-size:11px}
 .chip{padding:9px 13px;border-radius:20px;border:1px solid #333;background:#111;color:#aaa}
 .chip.on{background:#c084fc;color:#000;border-color:#c084fc;font-weight:700}
-.guide{cursor:pointer}.guide p{color:#888;font-size:12px}.guide .dot{width:10px;height:10px;background:#22c55e;border-radius:50%}
-.detail{display:none;color:#ccc;font-size:13px;line-height:1.5;padding-top:8px}.guide.open .detail{display:block}
 .nav{position:fixed;bottom:75px;left:12px;right:12px;max-width:456px;margin:auto;background:#15151d;border:1px solid #333;border-radius:18px;display:flex;justify-content:space-around;padding:10px 0;z-index:99}
 .nav button{background:none;border:none;color:#777;font-size:11px}.nav button.on{color:#c084fc}.nav span{font-size:20px;display:block}
 section{display:none}section.show{display:block}
-input{width:100%;padding:12px;border-radius:12px;background:#111;border:1px solid #333;color:#fff;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -110,27 +107,19 @@ function setPerfil(el,n){document.querySelectorAll('#tab-turbo .tabs button').fo
 function abrirAtalho(titulo,icone,p1,p2,p3,mostrar){document.getElementById('mTitulo').textContent=titulo;document.getElementById('mIcon').textContent=icone;document.getElementById('m1').textContent=p1;document.getElementById('m2').textContent=p2;document.getElementById('m3').textContent=p3;document.getElementById('btnMarcar').style.display=mostrar?'block':'none';document.getElementById('modal').style.display='flex'}
 function fecharModal(){document.getElementById('modal').style.display='none'}
 const ritualList=['Notificações silenciadas','Apps pesados fechados','Aparelho sem capa e frio','Ping testado','Fone e brilho ajustados','Foco Jogo ativo'];
-const sistemaList=['Ativar o Modo Jogo','Desligar o Modo de Baixo Consumo','Ativar um Foco para jogos','Limitar atualização em segundo plano','Liberar armazenamento','Desligar Assistência Wi-Fi','Esfriar o aparelho','Atualizar tudo'];
-function renderChecks(id,list){document.getElementById(id).innerHTML=list.map(function(t){return '<div class="check done" onclick="this.classList.toggle(\'done\');this.querySelector(\'span\').textContent=this.classList.contains(\'done\')?\'✓\':\'\';this.querySelector(\'span\').classList.toggle(\'off\',!this.classList.contains(\'done\'));updateSys()"><span>✓</span>'+t+'</div>'}).join('')}
+const sistemaList=[
+['Ativar o Modo Jogo','No iOS 18 ou mais novo ele liga sozinho em jogos compatíveis e reduz a atividade em segundo plano.'],
+['Desligar o Modo de Baixo Consumo','Ajustes > Bateria. Ele reduz o desempenho e pode limitar a taxa de quadros.'],
+['Ativar um Foco para jogos','Central de Controle > Foco. Silencia notificações e chamadas durante a partida.'],
+['Limitar atualização em segundo plano','Ajustes > Geral > Atualização em Segundo Plano. Desligue para apps que não são essenciais.'],
+['Liberar armazenamento','Ajustes > Geral > Armazenamento do iPhone. Mantenha pelo menos 10% livre.'],
+['Desligar Assistência Wi-Fi','Ajustes > Dados Móveis. Evita trocas bruscas entre Wi-Fi e 4G/5G durante a partida.'],
+['Esfriar o aparelho','Tire a capa e não jogue carregando. O iPhone reduz brilho e desempenho no calor.'],
+['Atualizar tudo','Atualize o iOS e o jogo pela App Store.']
+];
+function renderChecks(id,list){document.getElementById(id).innerHTML=list.map(function(t){let titulo=Array.isArray(t)?t[0]:t;let desc=Array.isArray(t)?'<div style="color:#888;font-size:13px;line-height:1.4;margin-top:4px">'+t[1]+'</div>':'';return '<div class="check done" style="align-items:flex-start" onclick="this.classList.toggle(\'done\');this.querySelector(\'span\').textContent=this.classList.contains(\'done\')?\'✓\':\'\';this.querySelector(\'span\').classList.toggle(\'off\',!this.classList.contains(\'done\'));updateSys()"><span>✓</span><div><b style="font-size:15px">'+titulo+'</b>'+desc+'</div></div>'}).join('')}
 renderChecks('ritual',ritualList);renderChecks('sistema',sistemaList);
 function updateSys(){let total=document.querySelectorAll('.check').length;let done=document.querySelectorAll('.check.done').length;let p=Math.round(done/total*100);document.getElementById('sysPct').textContent=p;document.getElementById('pct').textContent=p;document.getElementById('sysTxt').textContent=done+' de '+total+' passos concluídos entre sistema e ritual.';document.getElementById('sysBar').style.width=p+'%'}
 let sensiTabela={antigo:{rush:[90,86,80,72,64,58],eq:[85,80,74,66,58,52],prec:[78,74,68,60,52,48]},atual:{rush:[95,91,85,77,69,58],eq:[88,84,78,70,62,55],prec:[80,76,70,62,55,50]},pro:{rush:[100,96,90,82,74,62],eq:[94,90,84,76,68,58],prec:[86,82,76,68,60,52]}};
 let curDev='antigo',curStyle='rush';
-function renderSensi(){let vals=sensiTabela[curDev][curStyle];let labels=['Geral','Red Dot','Mira 2x','Mira 4x','AWM','Botão de tiro (%)'];document.getElementById('sensiNums').innerHTML=vals.map(function(v,i){return '<div><b>'+v+'</b><p>'+labels[i]+'</p></div>'}).join('');document.getElementById('sensiInfo').textContent='Aparelho: '+curDev+' • Estilo: '+curStyle}
-function setStyle(el,s){curStyle=s;document.querySelectorAll('#tab-sensi .chip').forEach(function(c){if(['Rush','Equilibrado','Precisão'].includes(c.textContent))c.classList.remove('on')});el.classList.add('on');renderSensi()}
-function setDev(el,d){curDev=d;document.querySelectorAll('#tab-sensi .chip').forEach(function(c){if(c.textContent.includes('iPhone'))c.classList.remove('on')});el.classList.add('on');renderSensi()}
-renderSensi();
-const metodos=[
-['Método de Movimentação','Mais agilidade e controle','Movimento','FÁCIL','→','Combine agachamento e movimentação lateral.','Use pausas curtas para estabilizar antes de atirar.','Evite movimentos previsíveis em combate.'],
-['Método Avançado','Para jogadores que buscam o topo','Movimento','PRO','✦','Combine os métodos de mira, controle e movimentação.','Ajuste a sensibilidade fina para cada distância de combate.','Recomendado para quem já domina o básico.'],
-['Método de Controle','Controle de recuo e mira','Controle','MÉDIO','⊙','Reduza a zona morta do analógico direito.','Ative compensação de recuo gradual.','Ajuste fino conforme a arma utilizada.'],
-['Método 4x4','Troca de mira rápida','4x4','PRO','◎','Configure a sensibilidade conforme os valores recomendados.','Treine o padrão de troca de mira entre alvos próximos.','Repita em modo treino até o movimento ficar natural.'],
-['Revisão de partida','Aprenda com cada derrota','Controle','FÁCIL','👁','Ao perder, anote onde foi o primeiro erro: posição, mira ou decisão.','Escolha um único ponto para corrigir na próxima partida.','Repita por 5 partidas antes de trocar o foco.'],
-['Peek duplo','Duas espiadas para ler o rival','Mira','MÉDIO','↩','Espie por meio segundo e volte para a cobertura.','Espie de novo pelo mesmo lado depois de 1 segundo: o rival costuma mirar onde você apareceu.','Se ele errar a mira, saia atirando. Se acertar, mude de lado.'],
-['Leitura de áudio','Descubra o rival pelo som','Mira','FÁCIL','✦','Use fone e deixe passos e tiros em destaque.','Pare um instante antes de entrar em prédios para ouvir passos.','Anote o lado do som e entre pelo lado oposto.']
-];
-function renderMet(f){if(!f)f='Todos';document.getElementById('metodos').innerHTML=metodos.filter(function(m){return f=='Todos'||m[2]==f}).map(function(m){return '<div class="card" onclick="abrirAtalho(\''+m[0]+'\',\''+m[4]+'\',\''+m[5]+'\',\''+m[6]+'\',\''+m[7]+'\',0)"><div style="display:flex;justify-content:space-between"><div><b>'+m[0]+'</b><p style="color:#888;font-size:12px">'+m[1]+'</p></div><span style="color:#c084fc;border:1px solid #c084fc;padding:4px 8px;border-radius:8px;font-size:11px;height:fit-content">'+m[3]+'</span></div></div>'}).join('')}
-function filterMet(el,f){document.querySelectorAll('#tab-sensi .chip').forEach(function(c){if(['Todos','Mira','Movimento','Controle','4×4'].includes(c.textContent))c.classList.remove('on')});el.classList.add('on');renderMet(f)}renderMet();
-</script>
-</body>
-</html>
+function renderSensi(){let vals=sensiTabela[curDev][curStyle];let labels=['Geral','Red Dot','Mira 2x','Mira 4x','AWM','Botão de tiro (%)
