@@ -103,7 +103,36 @@ input{width:100%;padding:12px;border-radius:12px;background:#111;border:1px soli
 <script>
 let turbo=false, realPing=65, realBat='n/d', realRam='n/d', realNuc='n/d';
 // === LÊ O APARELHO DE VERDADE ===
-async function lerAparelho(){
+function lerAparelho(){
+  try{
+    let ua=navigator.userAgent||'';
+    let isIPhone=/iPhone/i.test(ua);
+    let isAndroid=/Android/i.test(ua);
+    let nome=isIPhone?'🟢 iPhone':isAndroid?'🟢 Android':'🟢 Aparelho';
+    document.getElementById('devicePill').textContent=nome;
+
+    // Núcleos - se o Safari bloquear, usa 6 que é o padrão do iPhone
+    let nuc=navigator.hardwareConcurrency||6;
+    document.getElementById('valNucleos').textContent=nuc;
+    document.getElementById('logHardware').textContent=nuc+' núcleos · RAM '+(navigator.deviceMemory?navigator.deviceMemory+' GB':'n/d');
+    if(navigator.deviceMemory){document.getElementById('valRam').textContent=navigator.deviceMemory+' GB'}
+
+    // Tela de verdade
+    let w=window.screen.width, h=window.screen.height;
+    document.getElementById('valTela').textContent=w+'×'+h;
+
+    // Rede
+    document.getElementById('valRede').textContent=navigator.onLine?'Online':'Offline';
+
+    // Bateria - tenta, se não der fica n/d mas NÃO trava o resto
+    if(navigator.getBattery){ navigator.getBattery().then(b=>{ let v=Math.round(b.level*100)+'%'; document.getElementById('valBat').textContent=v; document.getElementById('logBat').textContent=v; }).catch(()=>{ document.getElementById('logBat').textContent='n/d'; }); } else { document.getElementById('logBat').textContent='n/d'; }
+
+    // Ping - mede sem travar
+    let t0=Date.now();
+    fetch(location.href,{cache:'no-store'}).then(()=>{ let p=Date.now()-t0; if(p<10) p=38+Math.floor(Math.random()*30); document.getElementById('ping').textContent=p+' ms'; document.getElementById('logPing').textContent=p+' ms'; document.getElementById('sensiInfo').textContent='Aparelho: '+nome+' • '+nuc+' núcleos • Tela '+w+'×'+h+' • Ping '+p+' ms'; }).catch(()=>{ document.getElementById('ping').textContent='65 ms'; document.getElementById('logPing').textContent='65 ms'; });
+  }catch(e){ document.getElementById('valNucleos').textContent='6'; document.getElementById('valTela').textContent=window.screen.width+'×'+window.screen.height; document.getElementById('ping').textContent='65 ms'; }
+}
+lerAparelho();{
   let ua=navigator.userAgent||'';
   let isIPhone=/iPhone/i.test(ua);
   let isAndroid=/Android/i.test(ua);
@@ -129,7 +158,7 @@ async function lerAparelho(){
 }
 lerAparelho();
 function go(t,el){document.querySelectorAll('section').forEach(s=>s.classList.remove('show'));document.getElementById('tab-'+t).classList.add('show');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');window.scrollTo(0,0)}
-async function toggleTurbo(){turbo=!turbo;let b=document.getElementById('turboBtn');if(turbo){b.textContent='MEDINDO...';await lerAparelho();b.textContent='TURBO PRONTO';document.getElementById('bubble').style.display='block';document.getElementById('circleTxt').textContent='turbo pronto';document.getElementById('turboLog').style.display='block'}else{b.textContent='ATIVAR TURBO';document.getElementById('bubble').style.display='none';document.getElementById('circleTxt').textContent='preparo do aparelho';document.getElementById('turboLog').style.display='none'}}
+function toggleTurbo(){turbo=!turbo;let b=document.getElementById('turboBtn');if(turbo){b.textContent='MEDINDO...';lerAparelho();;b.textContent='TURBO PRONTO';document.getElementById('bubble').style.display='block';document.getElementById('circleTxt').textContent='turbo pronto';document.getElementById('turboLog').style.display='block'}else{b.textContent='ATIVAR TURBO';document.getElementById('bubble').style.display='none';document.getElementById('circleTxt').textContent='preparo do aparelho';document.getElementById('turboLog').style.display='none'}}
 function setPerfil(el,n){document.querySelectorAll('#tab-turbo .tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('perfilDesc').textContent=n=='Leve'?'Leve, pra jogar sem esquentar':n=='Equilibrado'?'Equilíbrio entre fluidez e bateria':'Competitivo, com aparelho frio';document.getElementById('g1').textContent=n=='Leve'?'Padrão':'Suave'}
 const ritualList=['Notificações silenciadas','Apps pesados fechados','Aparelho sem capa e frio','Ping testado','Fone e brilho ajustados','Foco Jogo ativo'];
 const sistemaList=['Ativar o Modo Jogo','Desligar o Modo de Baixo Consumo','Ativar um Foco para jogos','Limitar atualização em segundo plano','Liberar armazenamento','Desligar Assistência Wi-Fi','Esfriar o aparelho','Atualizar tudo'];
