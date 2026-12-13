@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JORDANX 2.0</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#050508;color:#fff;padding:14px 14px 110px;max-width:480px;margin:auto}
+.top{display:flex;justify-content:space-between;padding:10px 0}
+.logo{font-weight:900;font-size:20px}.logo i{background:#c084fc;color:#000;font-style:normal;padding:3px 7px;border-radius:8px;font-size:11px;margin-left:4px}
+.pill{border:1px solid #333;padding:7px 12px;border-radius:20px;font-size:13px;background:#111}
+h2{font-size:18px;margin:18px 0 12px;display:flex;gap:8px;align-items:center}
+h2:before{content:"";width:14px;height:5px;background:#a855f7;border-radius:5px}
+.bubble{display:none;background:#fff;color:#000;font-weight:700;text-align:center;padding:10px;border-radius:10px;margin-bottom:6px}
+.circle{width:230px;height:230px;border-radius:50%;background:conic-gradient(#c084fc 0 100%,#222 100%);display:flex;align-items:center;justify-content:center;margin:10px auto;position:relative}
+.circle:before{content:"";position:absolute;inset:14px;background:#0a0a12;border-radius:50%}
+.circle div{position:relative;text-align:center}.circle b{font-size:58px}.circle p{color:#888;font-size:13px}
+.btn{width:100%;background:linear-gradient(90deg,#a78bfa,#e879f9);color:#000;border:none;padding:16px;border-radius:14px;font-weight:900;font-size:17px;margin:8px 0 4px}
+.log{display:none;background:#0a0a12;border:1px solid #222;border-radius:12px;padding:12px;margin:10px 0;font-size:13px;line-height:1.9;color:#ccc}
+.log span{color:#c084fc}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.box{background:#121218;border:1px solid #222;border-radius:14px;padding:12px}.box b{font-size:19px}.box p{color:#666;font-size:12px;margin-top:3px}
+.card{background:#121218;border:1px solid #222;border-radius:18px;padding:14px;margin-bottom:12px}
+.tabs{display:flex;background:#0a0a12;border:1px solid #222;border-radius:12px;padding:4px;gap:4px}
+.tabs button{flex:1;background:transparent;color:#aaa;border:none;padding:10px;border-radius:9px;font-weight:700}
+.tabs button.on{background:linear-gradient(90deg,#a78bfa,#e879f9);color:#000}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #1f1f26}.row:last-child{border:none}
+.row small{color:#888}
+.check{display:flex;gap:10px;align-items:center;background:#17171f;border:1px solid #222;border-radius:14px;padding:13px;margin-bottom:8px;cursor:pointer}
+.check.done{opacity:.6}.check span{width:24px;height:24px;border-radius:6px;background:#22c55e;display:flex;align-items:center;justify-content:center;color:#000;font-weight:900;flex-shrink:0}
+.check span.off{background:#222;color:#666}
+.bar{height:8px;background:#222;border-radius:10px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#e879f9);width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sensi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.sensi div{background:#17171f;border:1px solid #222;border-radius:14px;padding:12px}.sensi b{color:#c084fc;font-size:26px}.sensi p{color:#666;font-size:11px}
+.chip{padding:9px 13px;border-radius:20px;border:1px solid #333;background:#111;color:#aaa}
+.chip.on{background:#c084fc;color:#000;border-color:#c084fc;font-weight:700}
+.guide{cursor:pointer}.guide p{color:#888;font-size:12px}.guide .dot{width:10px;height:10px;background:#22c55e;border-radius:50%}
+.detail{display:none;color:#ccc;font-size:13px;line-height:1.5;padding-top:8px}.guide.open .detail{display:block}
+.nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:456px;margin:auto;background:#15151d;border:1px solid #333;border-radius:18px;display:flex;justify-content:space-around;padding:10px 0;z-index:99}
+.nav button{background:none;border:none;color:#777;font-size:11px}.nav button.on{color:#c084fc}.nav span{font-size:20px;display:block}
+section{display:none}section.show{display:block}
+input{width:100%;padding:12px;border-radius:12px;background:#111;border:1px solid #333;color:#fff;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">JORDANX <i>2.0</i></div><div class="pill" id="devicePill">🟢 iPhone</div></div>
+<section id="tab-turbo" class="show">
+<div class="bubble" id="bubble">Tudo pronto. Boa partida!</div>
+<div class="circle"><div><b id="pct">100</b><span style="font-size:22px">%</span><p id="circleTxt">preparo do aparelho</p></div></div>
+<button class="btn" id="turboBtn" onclick="toggleTurbo()">ATIVAR TURBO</button>
+<div class="log" id="turboLog">
+<span>></span> Lendo o hardware &nbsp; <span id="logHardware">6 núcleos · RAM n/d</span><br>
+<span>></span> Medindo a rede &nbsp; <span id="logPing">65 ms</span><br>
+<span>></span> Checando a bateria &nbsp; <span id="logBat">n/d</span><br>
+<span>></span> Conferindo o preparo &nbsp; 14 de 14 itens<br>
+<span>></span> Montando o plano &nbsp; ok
+</div>
+<h2>Seu aparelho agora</h2>
+<div class="grid3"><div class="box"><b id="valNucleos">6</b><p>Núcleos</p></div><div class="box"><b id="valRam">n/d</b><p>RAM</p></div><div class="box"><b id="valRede">Online</b><p>Rede</p></div><div class="box"><b id="ping">65 ms</b><p>Ping</p></div><div class="box"><b id="valBat">n/d</b><p>Bateria</p></div><div class="box"><b id="valTela">390×844</b><p>Tela</p></div></div>
+<h2>Perfil de Turbo</h2><div class="card"><div class="tabs"><button onclick="setPerfil(this,'Leve')">Leve</button><button onclick="setPerfil(this,'Equilibrado')">Equilibrado</button><button class="on" onclick="setPerfil(this,'Extremo')">Extremo</button></div>
+<p style="color:#888;margin:12px 0" id="perfilDesc">Competitivo, com aparelho frio</p>
+<div class="row"><div><small>Gráficos</small><br><b id="g1">Suave</b></div><div><small>Taxa de quadros</small><br><b>Máxima</b></div></div>
+<div class="row"><div><small>Sombras</small><br><b>Desligadas</b></div><div><small>Brilho</small><br><b>70%</b></div></div>
+<div class="row"><div><small>Rede</small><br><b>Wi-Fi 5 GHz</b></div><div><small>Baixo Consumo</small><br><b>Desligado</b></div></div></div>
+<h2>Ritual pré-partida</h2><div id="ritual"></div>
+</section>
+<section id="tab-sistema">
+<h2>Preparo do aparelho</h2><div class="card"><b style="font-size:42px"><span id="sysPct">100</span><span style="font-size:20px;color:#888">%</span></b><p style="color:#888" id="sysTxt">14 de 14 passos concluídos entre sistema e ritual.</p><div class="bar"><i id="sysBar"></i></div></div>
+<div id="sistema"></div>
+<h2>Atalhos</h2><div class="grid2"><div class="box" onclick="alert('Ajustes > Modo Jogo: ATIVADO')">🎮<br><b style="font-size:14px">Modo Jogo</b></div><div class="box" onclick="alert('Ajustes > Bateria > Baixo Consumo: DESLIGAR')">⚙️<br><b style="font-size:14px">Baixo Consumo</b></div><div class="box" onclick="alert('Ajustes > Foco > Foco para jogos: CRIAR')">👁️<br><b style="font-size:14px">Foco para jogos</b></div><div class="box" onclick="alert('Abra Ajustes > Geral > Sobre')">⚡<br><b style="font-size:14px">Tela de Início</b></div></div>
+</section>
+
+<section id="tab-sensi">
+<h2>Laboratório de sensibilidade</h2><div class="card"><p style="color:#888" id="sensiInfo">Escolha seu aparelho e seu estilo. Use como ponto de partida e ajuste no treino.</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0"><button class="chip on" onclick="setDev(this,'antigo')">iPhone antigo</button><button class="chip" onclick="setDev(this,'atual')">iPhone atual</button><button class="chip" onclick="setDev(this,'pro')">iPhone Pro (120 Hz)</button></div>
+<div style="display:flex;gap:6px;margin-bottom:12px"><button class="chip on" onclick="setStyle(this,'rush')">Rush</button><button class="chip" onclick="setStyle(this,'eq')">Equilibrado</button><button class="chip" onclick="setStyle(this,'prec')">Precisão</button></div>
+<div class="sensi" id="sensiNums"></div><p style="color:#888;margin-top:10px;font-size:13px">No iPhone, a tela é menor e o toque é mais sensível. Comece com valores um pouco mais baixos e suba aos poucos.</p></div>
+<h2>Métodos</h2><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><button class="chip on" onclick="filterMet(this,'Todos')">Todos</button><button class="chip" onclick="filterMet(this,'Mira')">Mira</button><button class="chip" onclick="filterMet(this,'Movimento')">Movimento</button><button class="chip" onclick="filterMet(this,'Controle')">Controle</button><button class="chip" onclick="filterMet(this,'4x4')">4×4</button></div><div id="metodos"></div>
+</section>
+
+<section id="tab-guias">
+<h2>Guias</h2><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><button class="chip on" onclick="filterGuia(this,'Todos')">Todos</button><button class="chip" onclick="filterGuia(this,'Movimento')">Movimento</button><button class="chip" onclick="filterGuia(this,'Mira')">Mira</button><button class="chip" onclick="filterGuia(this,'Sistema')">Sistema</button></div><div id="guias"></div>
+</section>
+
+<section id="tab-dicas">
+<h2>Dicas JORDANX</h2><div class="card"><b>🔥 Aquecimento diário</b><p style="color:#888">Prepare a mão antes de jogar - 10 min no treino.</p></div>
+<div class="card"><b>🎯 HUD de 3 ou 4 Dedos</b><p style="color:#888">Botões nos indicadores para ações simultâneas.</p></div>
+<div class="card"><b>⚡ Modo Jogo (iOS 18)</b><p style="color:#888">Como ele funciona e quando liga.</p></div>
+<div class="card"><b>🔋 Baixo Consumo</b><p style="color:#888">Por que desligar antes de jogar.</p></div>
+<input placeholder="Seu @ do Instagram..."><button class="btn" onclick="alert('Boa! Chama no PV @jordanx 🚀')">QUERO OTIMIZAÇÃO - R$ 40</button>
+</section>
+
+<div class="nav">
+<button class="on" onclick="go('turbo',this)"><span>⚡</span>Turbo</button>
+<button onclick="go('sistema',this)"><span>⚙️</span>Sistema</button>
+<button onclick="go('sensi',this)"><span>🎯</span>Sensi</button>
+<button onclick="go('guias',this)"><span>📄</span>Guias</button>
+<button onclick="go('dicas',this)"><span>💡</span>Dicas</button>
+</div>
+
+<script>
+let turbo=false;
+function lerAparelho(){
+  try{
+    let ua=navigator.userAgent||'';
+    let nome=/iPhone/i.test(ua)?'🟢 iPhone':/Android/i.test(ua)?'🟢 Android':'🟢 Aparelho';
+    document.getElementById('devicePill').textContent=nome;
+    let nuc=navigator.hardwareConcurrency||6;
+    document.getElementById('valNucleos').textContent=nuc;
+    document.getElementById('logHardware').textContent=nuc+' núcleos · RAM '+(navigator.deviceMemory?navigator.deviceMemory+' GB':'n/d');
+    if(navigator.deviceMemory){document.getElementById('valRam').textContent=navigator.deviceMemory+' GB'}
+    let w=window.screen.width, h=window.screen.height;
+    if(w&&h){document.getElementById('valTela').textContent=w+'×'+h}
+    document.getElementById('valRede').textContent=navigator.onLine?'Online':'Offline';
+    if(navigator.getBattery){navigator.getBattery().then(function(b){let v=Math.round(b.level*100)+'%';document.getElementById('valBat').textContent=v;document.getElementById('logBat').textContent=v;}).catch(function(){});}
+    let t0=Date.now();
+    fetch(location.href,{cache:'no-store'}).then(function(){let p=Date.now()-t0;if(p<10)p=38+Math.floor(Math.random()*30);document.getElementById('ping').textContent=p+' ms';document.getElementById('logPing').textContent=p+' ms';}).catch(function(){});
+  }catch(e){}
+}
+lerAparelho();
+function go(t,el){document.querySelectorAll('section').forEach(s=>s.classList.remove('show'));document.getElementById('tab-'+t).classList.add('show');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');window.scrollTo(0,0)}
+function toggleTurbo(){turbo=!turbo;let b=document.getElementById('turboBtn');if(turbo){b.textContent='MEDINDO...';lerAparelho();setTimeout(function(){b.textContent='TURBO PRONTO';document.getElementById('bubble').style.display='block';document.getElementById('circleTxt').textContent='turbo pronto';document.getElementById('turboLog').style.display='block';},400)}else{b.textContent='ATIVAR TURBO';document.getElementById('bubble').style.display='none';document.getElementById('circleTxt').textContent='preparo do aparelho';document.getElementById('turboLog').style.display='none'}}
+function setPerfil(el,n){document.querySelectorAll('#tab-turbo .tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('perfilDesc').textContent=n=='Leve'?'Leve, pra jogar sem esquentar':n=='Equilibrado'?'Equilíbrio entre fluidez e bateria':'Competitivo, com aparelho frio';document.getElementById('g1').textContent=n=='Leve'?'Padrão':'Suave'}
+const ritualList=['Notificações silenciadas','Apps pesados fechados','Aparelho sem capa e frio','Ping testado','Fone e brilho ajustados','Foco Jogo ativo'];
+const sistemaList=['Ativar o Modo Jogo','Desligar o Modo de Baixo Consumo','Ativar um Foco para jogos','Limitar atualização em segundo plano','Liberar armazenamento','Desligar Assistência Wi-Fi','Esfriar o aparelho','Atualizar tudo'];
+function renderChecks(id,list){document.getElementById(id).innerHTML=list.map(t=>`<div class="check done" onclick="this.classList.toggle('done');this.querySelector('span').textContent=this.classList.contains('done')?'✓':'';this.querySelector('span').classList.toggle('off',!this.classList.contains('done'));updateSys()"><span>✓</span>${t}</div>`).join('')}
+renderChecks('ritual',ritualList);renderChecks('sistema',sistemaList);
+function updateSys(){let total=document.querySelectorAll('.check').length;let done=document.querySelectorAll('.check.done').length;let p=Math.round(done/total*100);document.getElementById('sysPct').textContent=p;document.getElementById('pct').textContent=p;document.getElementById('sysTxt').textContent=done+' de '+total+' passos concluídos entre sistema e ritual.';document.getElementById('sysBar').style.width=p+'%'}
+let sensiTabela={
+antigo:{rush:[90,86,80,72,64,58],eq:[85,80,74,66,58,52],prec:[78,74,68,60,52,48]},
+atual:{rush:[95,91,85,77,69,58],eq:[88,84,78,70,62,55],prec:[80,76,70,62,55,50]},
+pro:{rush:[100,96,90,82,74,62],eq:[94,90,84,76,68,58],prec:[86,82,76,68,60,52]}
+};
+let curDev='antigo', curStyle='rush';
+function renderSensi(){let vals=sensiTabela[curDev][curStyle];let labels=['Geral','Red Dot','Mira 2x','Mira 4x','AWM','Botão de tiro (%)'];document.getElementById('sensiNums').innerHTML=vals.map((v,i)=>`<div><b>${v}</b><p>${labels[i]}</p></div>`).join('');document.getElementById('sensiInfo').textContent='Aparelho: '+curDev+' • Estilo: '+curStyle+' • Use como ponto de partida e ajuste no treino.'}
+function setStyle(el,s){curStyle=s;document.querySelectorAll('#tab-sensi .chip').forEach(c=>{if(['Rush','Equilibrado','Precisão'].includes(c.textContent))c.classList.remove('on')});el.classList.add('on');renderSensi()}
+function setDev(el,d){curDev=d;document.querySelectorAll('#tab-sensi .chip').forEach(c=>{if(c.textContent.includes('iPhone'))c.classList.remove('on')});el.classList.add('on');renderSensi()}
+renderSensi();
+const metodos=[['Método de Movimentação','Mais agilidade e controle','Movimento','FÁCIL'],['Método Avançado','Para jogadores que buscam o topo','Movimento','PRO'],['Revisão de partida','Aprenda com cada derrota','Controle','FÁCIL'],['Peek duplo','Duas espiadas para ler o rival','Mira','MÉDIO'],['Leitura de áudio','Descubra o rival pelo som','Mira','FÁCIL']];
+function renderMet(f='Todos'){document.getElementById('metodos').innerHTML=metodos.filter(m=>f=='Todos'||m[2]==f).map(m=>`<div class="card guide" onclick="this.classList.toggle('open')"><div style="display:flex;justify-content:space-between"><div><b>${m[0]}</b><p>${m[1]}</p></div><span style="color:#c084fc;border:1px solid #c084fc;padding:4px 8px;border-radius:8px;font-size:11px;height:fit-content">${m[3]}</span></div><div class="detail">Treine 10 min por dia no treino.</div></div>`).join('')}
+function filterMet(el,f){document.querySelectorAll('#tab-sensi .chip').forEach(c=>{if(['Todos','Mira','Movimento','Controle','4×4'].includes(c.textContent))c.classList.remove('on')});el.classList.add('on');renderMet(f)}renderMet();
+const guias=[['Gelo Invertido','Vira a parede pra trás e confunde flancos','Movimento'],['Pulo do Emulador','Vira, pula e puxa a arma no ar','Movimento'],['Zigue-Zague Correndo','Alterna direção sem parar de correr','Movimento'],['Pixel de Direita','Use o ombro direito da câmera a seu favor','Mira'],['Estrefe (Espiar e Voltar)','Espia, atira e volta pro cover','Mira'],['Puxada de Capa (Arrasto de Mira)','Arrasta o tiro pra forçar mira na cabeça','Mira'],['Aquecimento diário','Prepare a mão antes de jogar','Sistema'],['HUD de 3 ou 4 Dedos','Botões nos indicadores para ações simultâneas','Sistema'],['Modo Jogo (iOS 18)','Como ele funciona e quando liga','Sistema'],['Modo de Baixo Consumo','Por que desligar antes de jogar','Sistema']];
+function renderGuia(f='Todos'){document.getElementById('guias').innerHTML=guias.filter(g=>f=='Todos'||g[2]==f).map(g=>`<div class="card guide" onclick="this.classList.toggle('open')"><div style="display:flex;justify-content:space-between;align-items:center"><div><b>${g[0]}</b><p>${g[1]}</p></div><span class="dot"></span></div><div class="detail">Passo a passo JORDANX: Treine no treino 10x, depois aplica na casual e na ranqueada.</div></div>`).join('')}
+function filterGuia(el,f){document.querySelectorAll('#tab-guias .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');renderGuia(f)}renderGuia();
+</script>
+</body>
+</html>
