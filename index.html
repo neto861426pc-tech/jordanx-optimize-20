@@ -124,12 +124,14 @@ if(new Date(exp)<hoje){document.getElementById('keyErro').textContent='Key expir
 let deviceId=localStorage.getItem('jordanx_device');
 if(!deviceId){deviceId='DEV-'+Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem('jordanx_device',deviceId)}
 try{
-let res=await fetch('https://api.jsonbin.io/v3/b/SEU_BIN_ID/latest',{headers:{'X-Master-Key':'SUA_CHAVE'}});
+let res=await fetch('https://api.jsonbin.io/v3/b/6b1ef60a9ae09061bbac6002/latest',{headers:{'X-Master-Key':$2a$10$edSQ/aKZOxmbxWFcR8wilu70DOq/f3zb2V1X2mS49EehZi9UEQef2
+}});
 let dados=await res.json();
 let trava=dados.record||{};
 if(trava[k]&&trava[k]!==deviceId){document.getElementById('keyErro').textContent='Key já em uso em outro aparelho.';document.getElementById('keyErro').style.display='block';return}
 trava[k]=deviceId;
-await fetch('https://api.jsonbin.io/v3/b/SEU_BIN_ID',{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':'SUA_CHAVE'},body:JSON.stringify(trava)});
+await fetch('https://api.jsonbin.io/v3/b/6b1ef60a9ae09061bbac6002,{method:'PUT',headers:{'Content-Type':'application/json','X-Master-Key':$2a$10$edSQ/aKZOxmbxWFcR8wilu70DOq/f3zb2V1X2mS49EehZi9UEQef2
+},body:JSON.stringify(trava)});
 }catch(e){}
 localStorage.setItem('jordanx_key',k);
 localStorage.setItem('jordanx_login',Date.now());
