@@ -5,8 +5,7 @@
 <title>JORDANX 2.0</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000 url('5751c04f-d123-d3b8-d9a6-105b7517237f.webp') no-repeat center top;background-size:cover;background-attachment:fixed;color:#fff;padding:14px 14px 220px;max-width:480px;margin:auto}
-body:before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:-1}
+body{background:#000 url('5751c04f-d123-d3b8-d9a6-105b7517237f.webp') no-repeat center top;background-size:100% auto;color:#fff;padding:14px 14px 220px;max-width:480px;margin:auto}
 .top{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
 .logo{font-weight:900;font-size:20px}.logo i{background:#c084fc;color:#000;font-style:normal;padding:3px 7px;border-radius:8px;font-size:11px;margin-left:4px}
 .pill{border:1px solid #333;padding:7px 12px;border-radius:20px;font-size:13px;background:#111}
@@ -122,4 +121,4 @@ renderChecks('ritual',ritualList);renderChecks('sistema',sistemaList);
 function updateSys(){let total=document.querySelectorAll('.check').length;let done=document.querySelectorAll('.check.done').length;let p=Math.round(done/total*100);document.getElementById('sysPct').textContent=p;document.getElementById('pct').textContent=p;document.getElementById('sysTxt').textContent=done+' de '+total+' passos concluídos entre sistema e ritual.';document.getElementById('sysBar').style.width=p+'%'}
 let sensiTabela={antigo:{rush:[90,86,80,72,64,58],eq:[85,80,74,66,58,52],prec:[78,74,68,60,52,48]},atual:{rush:[95,91,85,77,69,58],eq:[88,84,78,70,62,55],prec:[80,76,70,62,55,50]},pro:{rush:[100,96,90,82,74,62],eq:[94,90,84,76,68,58],prec:[86,82,76,68,60,52]}};
 let curDev='antigo',curStyle='rush';
-function renderSensi(){let vals=sensiTabela[curDev][curStyle];let labels=['Geral','Red Dot','Mira 2x','Mira 4x','AWM','Botão de tiro (%)
+function renderSensi(){let vals=sensiTabela[curDev][curStyle];let labels=['Geral','Red Dot','Mira 2x','Mira 4x','AWM','Botão de tiro (%)'];document.getElementById('sensiNums').innerHTML=vals.map(function(v,i){return '<div><b>'+
