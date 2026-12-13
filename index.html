@@ -39,6 +39,7 @@ h2:before{content:"";width:14px;height:5px;background:#a855f7;border-radius:5px}
 .nav button{background:none;border:none;color:#777;font-size:11px}.nav button.on{color:#c084fc}.nav span{font-size:20px;display:block}
 section{display:none}section.show{display:block}
 input{width:100%;padding:12px;border-radius:12px;background:#111;border:1px solid #333;color:#fff;margin-bottom:10px}
+#pronto{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
 </style>
 </head>
 <body>
@@ -91,10 +92,19 @@ input{width:100%;padding:12px;border-radius:12px;background:#111;border:1px soli
 <button onclick="go('dicas',this)"><span>💡</span>Dicas</button>
 </div>
 
+<!-- TELA IGUAL DO NINJA -->
+<div id="pronto">
+<div style="font-size:64px">✅</div>
+<h2 style="font-size:30px;margin:14px 0 6px;border:none">Tudo pronto.</h2>
+<p style="color:#aaa">Boa partida! Seu iPhone está otimizado.</p>
+<button class="btn" style="max-width:320px;margin-top:24px" onclick="fecharPronto()">TURBO PRONTO</button>
+</div>
+
 <script>
 let turbo=false;
 function go(t,el){document.querySelectorAll('section').forEach(s=>s.classList.remove('show'));document.getElementById('tab-'+t).classList.add('show');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');window.scrollTo(0,0)}
-function toggleTurbo(){turbo=!turbo;let b=document.getElementById('turboBtn');b.textContent=turbo?'TURBO ATIVADO ✅ - CLIQUE P/ DESLIGAR':'ATIVAR TURBO';b.classList.toggle('off',!turbo);document.getElementById('ping').textContent=turbo?'38 ms':'65 ms';alert(turbo?'TURBO JORDANX ATIVADO 🚀\nSeu iPhone está pronto!':'Turbo desligado')}
+function toggleTurbo(){turbo=!turbo;let b=document.getElementById('turboBtn');if(turbo){b.textContent='TURBO PRONTO ✅';b.classList.add('off');document.getElementById('ping').textContent='38 ms';document.getElementById('pronto').style.display='flex'}else{b.textContent='ATIVAR TURBO';b.classList.remove('off');document.getElementById('ping').textContent='65 ms'}}
+function fecharPronto(){document.getElementById('pronto').style.display='none'}
 function setPerfil(el,n){document.querySelectorAll('#tab-turbo .tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('perfilDesc').textContent=n=='Leve'?'Leve, pra jogar sem esquentar':n=='Equilibrado'?'Equilíbrio entre fluidez e bateria':'Competitivo, com aparelho frio';document.getElementById('g1').textContent=n=='Leve'?'Padrão':'Suave'}
 const ritualList=['Notificações silenciadas','Apps pesados fechados','Aparelho sem capa e frio','Ping testado','Fone e brilho ajustados','Foco Jogo ativo'];
 const sistemaList=['Ativar o Modo Jogo','Desligar o Modo de Baixo Consumo','Ativar um Foco para jogos','Limitar atualização em segundo plano','Liberar armazenamento','Desligar Assistência Wi-Fi','Esfriar o aparelho','Atualizar tudo'];
@@ -102,7 +112,7 @@ function renderChecks(id,list){document.getElementById(id).innerHTML=list.map((t
 renderChecks('ritual',ritualList);renderChecks('sistema',sistemaList);
 function updateSys(){let total=document.querySelectorAll('.check').length;let done=document.querySelectorAll('.check.done').length;let p=Math.round(done/total*100);document.getElementById('sysPct').textContent=p;document.getElementById('pct').textContent=p;document.getElementById('sysTxt').textContent=done+' de '+total+' passos concluídos entre sistema e ritual.';document.getElementById('sysBar').style.width=p+'%'}
 let sensiData={rush:[95,91,85,77,69,58],eq:[88,84,78,70,62,55],prec:[80,76,70,62,55,50]};
-function renderSensi(){let k=document.querySelector('#tab-sensi .chip.on')?.textContent;let vals=sensiData.rush;if(document.body.dataset.style=='eq')vals=sensiData.eq;if(document.body.dataset.style=='prec')vals=sensiData.prec;let labels=['Geral','Red Dot','Mira 2x','Mira 4x','AWM','Botão de tiro (%)'];document.getElementById('sensiNums').innerHTML=vals.map((v,i)=>`<div><b>${v}</b><p>${labels[i]}</p></div>`).join('')}
+function renderSensi(){let vals=sensiData.rush;if(document.body.dataset.style=='eq')vals=sensiData.eq;if(document.body.dataset.style=='prec')vals=sensiData.prec;let labels=['Geral','Red Dot','Mira 2x','Mira 4x','AWM','Botão de tiro (%)'];document.getElementById('sensiNums').innerHTML=vals.map((v,i)=>`<div><b>${v}</b><p>${labels[i]}</p></div>`).join('')}
 function setStyle(el,s){document.body.dataset.style=s;document.querySelectorAll('#tab-sensi .chip').forEach(c=>{if(['Rush','Equilibrado','Precisão'].includes(c.textContent))c.classList.remove('on')});el.classList.add('on');renderSensi()}
 function setDev(el,d){document.querySelectorAll('#tab-sensi .chip').forEach(c=>{if(c.textContent.includes('iPhone'))c.classList.remove('on')});el.classList.add('on');alert('Aparelho: '+el.textContent)}
 renderSensi();
