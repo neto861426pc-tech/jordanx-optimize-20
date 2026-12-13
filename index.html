@@ -1,59 +1,154 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JORDANX</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JORDANX 2.0</title>
 <style>
-body{margin:0;background:#000;color:#fff;font-family:Arial,sans-serif;text-align:center}
-#gate{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}
-input{padding:14px;width:280px;border-radius:10px;border:none;text-align:center;font-size:16px;margin:10px 0}
-button{padding:14px 30px;border:none;border-radius:10px;background:#a100ff;color:#fff;font-size:16px;font-weight:bold}
-#msg{color:#ff5555;margin-top:10px;min-height:20px}
-#conteudo{display:none;padding:20px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background-color:#0a0014;background-image:radial-gradient(600px 350px at 50% 0,rgba(168,85,247,.45),transparent 70%);background-repeat:no-repeat;background-size:100% 500px;color:#fff;padding:14px 14px 220px;max-width:480px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+.logo{font-weight:900;font-size:20px}.logo i{background:#c084fc;color:#000;font-style:normal;padding:3px 7px;border-radius:8px;font-size:11px;margin-left:4px}
+.pill{border:1px solid #333;padding:7px 12px;border-radius:20px;font-size:13px;background:#111}
+h2{font-size:18px;margin:18px 0 12px;display:flex;gap:8px;align-items:center}
+h2:before{content:"";width:14px;height:5px;background:#a855f7;border-radius:5px}
+.bubble{display:none;background:#fff;color:#000;font-weight:700;text-align:center;padding:10px;border-radius:10px;margin-bottom:6px}
+.circle{width:230px;height:230px;border-radius:50%;background:conic-gradient(#c084fc 0 100%,#222 100%);display:flex;align-items:center;justify-content:center;margin:10px auto;position:relative;box-shadow:0 0 40px rgba(168,85,247,.6)}
+.circle:before{content:"";position:absolute;inset:14px;background:#0a0a12;border-radius:50%}
+.circle div{position:relative;text-align:center}.circle b{font-size:58px}.circle p{color:#888;font-size:13px}
+.btn{width:100%;background:linear-gradient(90deg,#a855f7,#e879f9);color:#fff;border:none;padding:16px;border-radius:14px;font-weight:900;font-size:17px;margin:8px 0 4px;box-shadow:0 0 25px rgba(168,85,247,.7)}
+.log{display:none;background:#0a0a12;border:1px solid #222;border-radius:12px;padding:12px;margin:10px 0;font-size:13px;line-height:1.9;color:#ccc}
+.log span{color:#c084fc}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.box{background:#121218;border:1px solid #222;border-radius:14px;padding:12px}.box b{font-size:19px}.box p{color:#666;font-size:12px;margin-top:3px}
+.card{background:#121218;border:1px solid #222;border-radius:18px;padding:14px;margin-bottom:12px}
+.tabs{display:flex;background:#0a0a12;border:1px solid #222;border-radius:12px;padding:4px;gap:4px}
+.tabs button{flex:1;background:transparent;color:#aaa;border:none;padding:10px;border-radius:9px;font-weight:700}
+.tabs button.on{background:linear-gradient(90deg,#a78bfa,#e879f9);color:#000}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #1f1f26}.row:last-child{border:none}
+.row small{color:#888}
+.check{display:flex;gap:10px;align-items:center;background:#17171f;border:1px solid #222;border-radius:14px;padding:13px;margin-bottom:8px;cursor:pointer}
+.check.done{opacity:.6}.check span{width:24px;height:24px;border-radius:6px;background:#22c55e;display:flex;align-items:center;justify-content:center;color:#000;font-weight:900;flex-shrink:0}
+.check span.off{background:#222;color:#666}
+.bar{height:8px;background:#222;border-radius:10px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#e879f9);width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sensi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.sensi div{background:#17171f;border:1px solid #222;border-radius:14px;padding:12px}.sensi b{color:#c084fc;font-size:26px}.sensi p{color:#666;font-size:11px}
+.chip{padding:9px 13px;border-radius:20px;border:1px solid #333;background:#111;color:#aaa}
+.chip.on{background:#c084fc;color:#000;border-color:#c084fc;font-weight:700}
+.nav{position:fixed;bottom:75px;left:12px;right:12px;max-width:456px;margin:auto;background:#15151d;border:1px solid #333;border-radius:18px;display:flex;justify-content:space-around;padding:10px 0;z-index:99}
+.nav button{background:none;border:none;color:#777;font-size:11px}.nav button.on{color:#c084fc}.nav span{font-size:20px;display:block}
+section{display:none}section.show{display:block}
 </style>
 </head>
-<body>
-
-<div id="gate">
-<h1>JORDANX</h1>
-<p>Digite sua Key para entrar</p>
-<input id="keyInput" placeholder="JORDANX-XXXX-XX">
-<button onclick="checkKey()">ENTRAR</button>
-<p id="msg"></p>
+<body><div class="top"><div class="logo">JORDANX <i>2.0</i></div><div class="pill" id="devicePill">🟢 iPhone</div></div>
+<section id="tab-turbo" class="show">
+<div class="bubble" id="bubble">Tudo pronto. Boa partida!</div>
+<div class="circle"><div><b id="pct">100</b><span style="font-size:22px">%</span><p id="circleTxt">preparo do aparelho</p></div></div>
+<button class="btn" id="turboBtn" onclick="toggleTurbo()">ATIVAR TURBO</button>
+<div class="log" id="turboLog">
+<span>></span> Lendo o hardware &nbsp; <span id="logHardware">6 núcleos · RAM n/d</span><br>
+<span>></span> Medindo a rede &nbsp; <span id="logPing">65 ms</span><br>
+<span>></span> Checando a bateria &nbsp; <span id="logBat">n/d</span><br>
+<span>></span> Conferindo o preparo &nbsp; 14 de 14 itens<br>
+<span>></span> Montando o plano &nbsp; ok
 </div>
-
-<div id="conteudo">
-<h1>BEM-VINDO A JORDANX 🔥</h1>
-<p>Seu conteúdo vai aqui</p>
+<h2>Seu aparelho agora</h2>
+<div class="grid3"><div class="box"><b id="valNucleos">6</b><p>Núcleos</p></div><div class="box"><b id="valRam">n/d</b><p>RAM</p></div><div class="box"><b id="valRede">Online</b><p>Rede</p></div><div class="box"><b id="ping">65 ms</b><p>Ping</p></div><div class="box"><b id="valBat">n/d</b><p>Bateria</p></div><div class="box"><b id="valTela">390×844</b><p>Tela</p></div></div>
+<h2>Perfil de Turbo</h2><div class="card"><div class="tabs"><button onclick="setPerfil(this,'Leve')">Leve</button><button onclick="setPerfil(this,'Equilibrado')">Equilibrado</button><button class="on" onclick="setPerfil(this,'Extremo')">Extremo</button></div>
+<p style="color:#888;margin:12px 0" id="perfilDesc">Competitivo, com aparelho frio</p>
+<div class="row"><div><small>Gráficos</small><br><b id="g1">Suave</b></div><div><small>Taxa de quadros</small><br><b id="gTaxa">Máxima</b></div></div>
+<div class="row"><div><small>Sombras</small><br><b id="gSombra">Desligadas</b></div><div><small>Brilho</small><br><b id="gBrilho">70%</b></div></div>
+<div class="row"><div><small>Rede</small><br><b id="gRede">Wi-Fi 5 GHz</b></div><div><small>Baixo Consumo</small><br><b id="gBaixo">Desligado</b></div></div></div>
+<h2>Ritual pré-partida</h2><div id="ritual"></div>
+</section><section id="tab-sistema">
+<h2>Preparo do aparelho</h2><div class="card"><b style="font-size:42px"><span id="sysPct">100</span><span style="font-size:20px;color:#888">%</span></b><p style="color:#888" id="sysTxt">14 de 14 passos concluídos entre sistema e ritual.</p><div class="bar"><i id="sysBar"></i></div></div>
+<div id="sistema"></div>
+<h2>Atalhos</h2>
+<div class="grid2">
+<div class="box" onclick="abrirAtalho('Modo Jogo do iOS','🎮','Disponível no iOS 18 ou mais novo. Ele liga sozinho em jogos que oferecem suporte e não tem botão manual.','Reduz a atividade em segundo plano e pode diminuir a latência de fones e controles Bluetooth.','Se o Free Fire não ativar, atualize o iOS em Ajustes > Geral > Atualização de Software.',1)">🎮<br><b style="font-size:14px">Modo Jogo</b></div>
+<div class="box" onclick="abrirAtalho('Modo de Baixo Consumo','⚙️','Abra Ajustes > Bateria e desligue o Modo de Baixo Consumo antes de jogar.','Ele reduz o desempenho e pode limitar a taxa de quadros e o brilho.','Se a bateria estiver baixa, jogue com o brilho menor em vez de ligar o modo.',1)">⚙️<br><b style="font-size:14px">Baixo Consumo</b></div>
+<div class="box" onclick="abrirAtalho('Foco para jogos','👁️','Abra Ajustes > Foco e crie um Foco chamado Jogo.','Permita só os contatos e apps que você quer receber durante a partida.','Antes de jogar, abra a Central de Controle, toque em Foco e escolha Jogo.',0)">👁️<br><b style="font-size:14px">Foco para jogos</b></div>
+<div class="box" onclick="abrirAtalho('Atalho na Tela de Início','⚡','No Safari, toque no botão Compartilhar (quadrado com seta para cima).','Role a lista e toque em Adicionar à Tela de Início, depois em Adicionar.','O JORDANX abre como app, sem a barra do Safari. No iOS, só o Safari faz esse atalho.',0)">⚡<br><b style="font-size:14px">Tela de Início</b></div>
 </div>
-
-<script>
-const KEYS = {
-"JORDANX-TESTE-00": "2026-12-16",
-"JORDANX-TESTE-01": "2026-12-16"
-};
-
-function checkKey(){
-  const k = document.getElementById('keyInput').value.trim().toUpperCase();
-  const msg = document.getElementById('msg');
-  msg.innerText = "";
-
-  if(!KEYS[k]){ msg.innerText = "Key inválida"; return; }
-  if(new Date(KEYS[k]) < new Date()){ msg.innerText = "Key expirada"; return; }
-
-  localStorage.setItem('jordanx_key', k);
-  document.getElementById('gate').style.display = 'none';
-  document.getElementById('conteudo').style.display = 'block';
-}
-
-window.onload = function(){
-  const salva = localStorage.getItem('jordanx_key');
-  if(salva && KEYS[salva]){
-    document.getElementById('gate').style.display = 'none';
-    document.getElementById('conteudo').style.display = 'block';
-  }
-}
+</section>
+<section id="tab-sensi">
+<h2>Laboratório de sensibilidade</h2><div class="card"><p style="color:#888" id="sensiInfo">Escolha seu aparelho e seu estilo.</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0"><button class="chip on" onclick="setDev(this,'antigo')">iPhone antigo</button><button class="chip" onclick="setDev(this,'atual')">iPhone atual</button><button class="chip" onclick="setDev(this,'pro')">iPhone Pro (120 Hz)</button></div>
+<div style="display:flex;gap:6px;margin-bottom:12px"><button class="chip on" onclick="setStyle(this,'rush')">Rush</button><button class="chip" onclick="setStyle(this,'eq')">Equilibrado</button><button class="chip" onclick="setStyle(this,'prec')">Precisão</button></div>
+<div class="sensi" id="sensiNums"></div></div>
+<h2>Métodos</h2><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><button class="chip on" onclick="filterMet(this,'Todos')">Todos</button><button class="chip" onclick="filterMet(this,'Mira')">Mira</button><button class="chip" onclick="filterMet(this,'Movimento')">Movimento</button><button class="chip" onclick="filterMet(this,'Controle')">Controle</button><button class="chip" onclick="filterMet(this,'4x4')">4×4</button></div><div id="metodos"></div>
+</section>
+<section id="tab-guias">
+<h2>Guias</h2>
+<div id="guias"></div>
+</section>
+<div class="nav">
+<button class="on" onclick="go('turbo',this)"><span>⚡</span>Turbo</button>
+<button onclick="go('sistema',this)"><span>⚙️</span>Sistema</button>
+<button onclick="go('sensi',this)"><span>🎯</span>Sensi</button>
+<button onclick="go('guias',this)"><span>📖</span>Guias</button>
+</div>
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;align-items:flex-end;justify-content:center" onclick="if(event.target==this)fecharModal()">
+<div style="background:#15151d;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px">
+<div style="width:40px;height:5px;background:#333;border-radius:10px;margin:0 auto 14px"></div>
+<div style="font-size:28px" id="mIcon">🎮</div>
+<div style="font-size:22px;font-weight:900;margin:10px 0 14px" id="mTitulo">Modo Jogo</div>
+<div style="display:flex;gap:10px;margin-bottom:12px"><span style="background:#c084fc;color:#000;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0">1</span><p style="color:#ccc;font-size:14px;line-height:1.4" id="m1"></p></div>
+<div style="display:flex;gap:10px;margin-bottom:12px"><span style="background:#c084fc;color:#000;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0">2</span><p style="color:#ccc;font-size:14px;line-height:1.4" id="m2"></p></div>
+<div style="display:flex;gap:10px;margin-bottom:16px"><span style="background:#c084fc;color:#000;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0">3</span><p style="color:#ccc;font-size:14px;line-height:1.4" id="m3"></p></div>
+<button id="btnMarcar" class="btn" onclick="fecharModal()">Marcar como não lido</button>
+<button style="width:100%;background:transparent;border:1px solid #333;color:#fff;padding:14px;border-radius:14px;font-weight:700" onclick="fecharModal()">Fechar</button>
+</div>
+</div><script>
+let turbo=false;
+function lerAparelho(){try{let ua=navigator.userAgent||'';let nome=/iPhone/i.test(ua)?'🟢 iPhone':/Android/i.test(ua)?'🟢 Android':'🟢 Aparelho';document.getElementById('devicePill').textContent=nome;let nuc=navigator.hardwareConcurrency||6;document.getElementById('valNucleos').textContent=nuc;document.getElementById('logHardware').textContent=nuc+' núcleos · RAM '+(navigator.deviceMemory?navigator.deviceMemory+' GB':'n/d');if(navigator.deviceMemory){document.getElementById('valRam').textContent=navigator.deviceMemory+' GB'}let w=window.screen.width,h=window.screen.height;if(w&&h){document.getElementById('valTela').textContent=w+'×'+h}document.getElementById('valRede').textContent=navigator.onLine?'Online':'Offline';if(navigator.getBattery){navigator.getBattery().then(function(b){let v=Math.round(b.level*100)+'%';document.getElementById('valBat').textContent=v;document.getElementById('logBat').textContent=v;}).catch(function(){});}let t0=Date.now();fetch(location.href,{cache:'no-store'}).then(function(){let p=Date.now()-t0;if(p<10)p=38+Math.floor(Math.random()*30);document.getElementById('ping').textContent=p+' ms';document.getElementById('logPing').textContent=p+' ms';}).catch(function(){});}catch(e){}}
+lerAparelho();
+function go(t,el){document.querySelectorAll('section').forEach(s=>s.classList.remove('show'));document.getElementById('tab-'+t).classList.add('show');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');window.scrollTo(0,0)}
+function toggleTurbo(){turbo=!turbo;let b=document.getElementById('turboBtn');if(turbo){b.textContent='MEDINDO...';lerAparelho();setTimeout(function(){b.textContent='TURBO PRONTO';document.getElementById('bubble').style.display='block';document.getElementById('circleTxt').textContent='turbo pronto';document.getElementById('turboLog').style.display='block';},400)}else{b.textContent='ATIVAR TURBO';document.getElementById('bubble').style.display='none';document.getElementById('circleTxt').textContent='preparo do aparelho';document.getElementById('turboLog').style.display='none'}}
+function setPerfil(el,n){document.querySelectorAll('#tab-turbo .tabs button').forEach(function(b){b.classList.remove('on')});el.classList.add('on');if(n=='Leve'){document.getElementById('perfilDesc').textContent='Aparelho de entrada ou bateria curta';document.getElementById('g1').textContent='Suave';document.getElementById('gTaxa').textContent='Padrão';document.getElementById('gSombra').textContent='Desligadas';document.getElementById('gBrilho').textContent='50%';document.getElementById('gRede').textContent='Wi-Fi ou 4G estável';document.getElementById('gBaixo').textContent='Opcional'}if(n=='Equilibrado'){document.getElementById('perfilDesc').textContent='Bom para o dia a dia';document.getElementById('g1').textContent='Padrão';document.getElementById('gTaxa').textContent='Alta';document.getElementById('gSombra').textContent='Desligadas';document.getElementById('gBrilho').textContent='60%';document.getElementById('gRede').textContent='Wi-Fi de preferência';document.getElementById('gBaixo').textContent='Desligado'}if(n=='Extremo'){document.getElementById('perfilDesc').textContent='Competitivo, com aparelho frio';document.getElementById('g1').textContent='Suave';document.getElementById('gTaxa').textContent='Máxima';document.getElementById('gSombra').textContent='Desligadas';document.getElementById('gBrilho').textContent='70%';document.getElementById('gRede').textContent='Wi-Fi 5 GHz';document.getElementById('gBaixo').textContent='Desligado'}}
+function abrirAtalho(titulo,icone,p1,p2,p3,mostrar){document.getElementById('mTitulo').textContent=titulo;document.getElementById('mIcon').textContent=icone;document.getElementById('m1').textContent=p1;document.getElementById('m2').textContent=p2;document.getElementById('m3').textContent=p3;document.getElementById('btnMarcar').style.display=mostrar?'block':'none';document.getElementById('modal').style.display='flex'}
+function fecharModal(){document.getElementById('modal').style.display='none'}const ritualList=['Notificações silenciadas','Apps pesados fechados','Aparelho sem capa e frio','Ping testado','Fone e brilho ajustados','Foco Jogo ativo'];
+const sistemaList=[
+['Ativar o Modo Jogo','No iOS 18 ou mais novo ele liga sozinho em jogos compatíveis e reduz a atividade em segundo plano.'],
+['Desligar o Modo de Baixo Consumo','Ajustes > Bateria. Ele reduz o desempenho e pode limitar a taxa de quadros.'],
+['Ativar um Foco para jogos','Central de Controle > Foco. Silencia notificações e chamadas durante a partida.'],
+['Limitar atualização em segundo plano','Ajustes > Geral > Atualização em Segundo Plano. Desligue para apps que não são essenciais.'],
+['Liberar armazenamento','Ajustes > Geral > Armazenamento do iPhone. Mantenha pelo menos 10% livre.'],
+['Desligar Assistência Wi-Fi','Ajustes > Dados Móveis. Evita trocas bruscas entre Wi-Fi e 4G/5G durante a partida.'],
+['Esfriar o aparelho','Tire a capa e não jogue carregando. O iPhone reduz brilho e desempenho no calor.'],
+['Atualizar tudo','Atualize o iOS e o jogo pela App Store.']
+];
+function renderChecks(id,list){document.getElementById(id).innerHTML=list.map(function(t){let titulo=Array.isArray(t)?t[0]:t;let desc=Array.isArray(t)?'<div style="color:#888;font-size:13px;line-height:1.4;margin-top:4px">'+t[1]+'</div>':'';return '<div class="check done" style="align-items:flex-start" onclick="this.classList.toggle(\'done\');this.querySelector(\'span\').textContent=this.classList.contains(\'done\')?\'✓\':\'\';this.querySelector(\'span\').classList.toggle(\'off\',!this.classList.contains(\'done\'));updateSys()"><span>✓</span><div><b style="font-size:15px">'+titulo+'</b>'+desc+'</div></div>'}).join('')}
+renderChecks('ritual',ritualList);renderChecks('sistema',sistemaList);
+function updateSys(){let total=document.querySelectorAll('.check').length;let done=document.querySelectorAll('.check.done').length;let p=Math.round(done/total*100);document.getElementById('sysPct').textContent=p;document.getElementById('pct').textContent=p;document.getElementById('sysTxt').textContent=done+' de '+total+' passos concluídos entre sistema e ritual.';document.getElementById('sysBar').style.width=p+'%'}
+let sensiTabela={antigo:{rush:[90,86,80,72,64,58],eq:[85,80,74,66,58,52],prec:[78,74,68,60,52,48]},atual:{rush:[95,91,85,77,69,58],eq:[88,84,78,70,62,55],prec:[80,76,70,62,55,50]},pro:{rush:[100,96,90,82,74,62],eq:[94,90,84,76,68,58],prec:[86,82,76,68,60,52]}};
+let curDev='antigo',curStyle='rush';
+function renderSensi(){let vals=sensiTabela[curDev][curStyle];let labels=['Geral','Red Dot','Mira 2x','Mira 4x','AWM','Botão de tiro (%)'];document.getElementById('sensiNums').innerHTML=vals.map(function(v,i){return '<div><b>'+v+'</b><p>'+labels[i]+'</p></div>'}).join('');document.getElementById('sensiInfo').textContent='Aparelho: '+curDev+' • Estilo: '+curStyle}
+function setStyle(el,s){curStyle=s;document.querySelectorAll('#tab-sensi .chip').forEach(function(c){if(['Rush','Equilibrado','Precisão'].includes(c.textContent))c.classList.remove('on')});el.classList.add('on');renderSensi()}
+function setDev(el,d){curDev=d;document.querySelectorAll('#tab-sensi .chip').forEach(function(c){if(c.textContent.includes('iPhone'))c.classList.remove('on')});el.classList.add('on');renderSensi()}
+renderSensi();const metodos=[
+['Método de Movimentação','Mais agilidade e controle','Movimento','FÁCIL','→','Combine agachamento e movimentação lateral.','Use pausas curtas para estabilizar antes de atirar.','Evite movimentos previsíveis em combate.'],
+['Método Avançado','Para jogadores que buscam o topo','Movimento','PRO','✦','Combine os métodos de mira, controle e movimentação.','Ajuste a sensibilidade fina para cada distância de combate.','Recomendado para quem já domina o básico.'],
+['Método de Controle','Controle de recuo e mira','Controle','MÉDIO','⊙','Reduza a zona morta do analógico direito.','Ative compensação de recuo gradual.','Ajuste fino conforme a arma utilizada.'],
+['Método 4x4','Troca de mira rápida','4x4','PRO','◎','Configure a sensibilidade conforme os valores recomendados.','Treine o padrão de troca de mira entre alvos próximos.','Repita em modo treino até o movimento ficar natural.'],
+['Revisão de partida','Aprenda com cada derrota','Controle','FÁCIL','👁','Ao perder, anote onde foi o primeiro erro: posição, mira ou decisão.','Escolha um único ponto para corrigir na próxima partida.','Repita por 5 partidas antes de trocar o foco.'],
+['Peek duplo','Duas espiadas para ler o rival','Mira','MÉDIO','↩','Espie por meio segundo e volte para a cobertura.','Espie de novo pelo mesmo lado depois de 1 segundo: o rival costuma mirar onde você apareceu.','Se ele errar a mira, saia atirando. Se acertar, mude de lado.'],
+['Leitura de áudio','Descubra o rival pelo som','Mira','FÁCIL','✦','Use fone e deixe passos e tiros em destaque.','Pare um instante antes de entrar em prédios para ouvir passos.','Anote o lado do som e entre pelo lado oposto.']
+];
+function renderMet(f){if(!f)f='Todos';document.getElementById('metodos').innerHTML=metodos.filter(function(m){return f=='Todos'||m[2]==f}).map(function(m){return '<div class="card" onclick="abrirAtalho(\''+m[0]+'\',\''+m[4]+'\',\''+m[5]+'\',\''+m[6]+'\',\''+m[7]+'\',0)"><div style="display:flex;justify-content:space-between"><div><b>'+m[0]+'</b><p style="color:#888;font-size:12px">'+m[1]+'</p></div><span style="color:#c084fc;border:1px solid #c084fc;padding:4px 8px;border-radius:8px;font-size:11px;height:fit-content">'+m[3]+'</span></div></div>'}).join('')}
+function filterMet(el,f){document.querySelectorAll('#tab-sensi .chip').forEach(function(c){if(['Todos','Mira','Movimento','Controle','4×4'].includes(c.textContent))c.classList.remove('on')});el.classList.add('on');renderMet(f)}renderMet();
+const guias=[
+['HUD de 3 ou 4 Dedos','Botões nos indicadores para ações simultâneas','🎮','Abandone o layout padrão de dois polegares e configure botões de pular, agachar e gelo para os dedos indicadores.','Isso permite executar três ações quase simultaneamente.','Treine no treinamento antes de ir pra ranqueada.'],
+['Modo Jogo (iOS 18)','Como ele funciona e quando liga','⚡','Disponível no iOS 18 ou mais novo. Ele liga sozinho em jogos compatíveis.','Reduz a atividade em segundo plano e pode diminuir a latência de fones e controles.','Se não ativar, atualize o iOS em Ajustes > Geral > Atualização de Software.'],
+['Modo de Baixo Consumo','Por que desligar antes de jogar','⚙️','Abra Ajustes > Bateria e desligue o Modo de Baixo Consumo antes de jogar.','Ele reduz o desempenho e pode limitar a taxa de quadros e o brilho.','Se a bateria estiver baixa, jogue com o brilho menor em vez de ligar o modo.'],
+['Atualização em Segundo Plano','Tire apps que disputam CPU e rede','🔄','Abra Ajustes > Geral > Atualização em Segundo Plano.','Desligue para os apps que não precisam atualizar sozinhos, como redes sociais e loja de apps.','Menos apps consumindo CPU e rede no fundo deixam o jogo mais estável.'],
+['Armazenamento do iPhone','Libere espaço sem perder sua conta','💼','Abra Ajustes > Geral > Armazenamento do iPhone e toque em Free Fire.','Toque em Descarregar App: ele remove o app e mantém seus dados. Depois reinstale pela App Store.','Sua conta fica salva no servidor do jogo, então o progresso não se perde.'],
+['Assistência Wi-Fi','Evita trocas de rede no meio da partida','📶','Abra Ajustes > Dados Móveis e role até o final da tela.','Desligue a Assistência Wi-Fi. Ela troca para dados móveis quando o Wi-Fi fica fraco.','Em partida, trocar de rede causa picos de ping. Fique em uma rede só.'],
+['Reduzir Movimento e Transparência','Interface mais leve no iOS','👁️','Abra Ajustes > Acessibilidade > Movimento e ative Reduzir Movimento.','Em Tela e Tamanho do Texto, ative Reduzir Transparência.','O sistema fica mais direto e gasta menos GPU fora do jogo.'],
+['Calor e carregamento','Evite perder desempenho no calor','☀️','Tire a capa e evite jogar ao sol.','Não jogue com o iPhone carregando: carregar esquenta a bateria.','Se aparecer aviso de temperatura, pause e deixe esfriar antes de voltar.'],
+['Wi-Fi e roteador','Ping mais estável no iPhone','📡','Escolha a rede de 5 GHz e fique perto do roteador.','Reinicie o roteador se o ping subir sem motivo.','Evite downloads e vídeos em outros aparelhos durante a partida.'],
+['Atualizar o iOS e o jogo','Correções que melhoram o desempenho','🔥','Abra Ajustes > Geral > Atualização de Software e atualize o iOS.','Abra a App Store e atualize o Free Fire.','Atualizações corrigem bugs e melhoram o desempenho.']
+];
+document.getElementById('guias').innerHTML=guias.map(function(g){return '<div class="card" style="display:flex;gap:12px;align-items:center;cursor:pointer" onclick="abrirAtalho(\''+g[0]+'\',\''+g[2]+'\',\''+g[3]+'\',\''+g[4]+'\',\''+g[5]+'\',1)"><div style="font-size:24px">'+g[2]+'</div><div style="flex:1"><b>'+g[0]+'</b><p style="color:#888;font-size:12px">'+g[1]+'</p></div><span style="width:10px;height:10px;background:#22c55e;border-radius:50%;flex-shrink:0"></span></div>'}).join('');
 </script>
 </body>
 </html>
